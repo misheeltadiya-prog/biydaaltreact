@@ -1,0 +1,71 @@
+/* Additional styles for React app */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+code {
+  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
+    monospace;
+}
+
+/* Webflow animation styles */
+@media (min-width:992px) {
+  html.w-mod-js:not(.w-mod-ix) [data-w-id="34bad77d-90ef-3789-70d6-0f1635b3c0fe"] {
+    width:100vw;
+    height:0vh;
+    display:none;
+  }
+  html.w-mod-js:not(.w-mod-ix) [data-w-id="34bad77d-90ef-3789-70d6-0f1635b3c104"] {
+    width:0vw;
+  }
+  html.w-mod-js:not(.w-mod-ix) [data-w-id="cc9bb3eb-d5eb-af3b-d917-0aefea10063e"] {
+    -webkit-transform:translate3d(null, -10px, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);
+    -moz-transform:translate3d(null, -10px, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);
+    -ms-transform:translate3d(null, -10px, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);
+    transform:translate3d(null, -10px, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);
+    display:none;
+  }
+  html.w-mod-js:not(.w-mod-ix) [data-w-id="a7e5bf40-571f-56d5-a02c-9b32a0e25cb7"] {
+    height:30vh;
+  }
+  html.w-mod-js:not(.w-mod-ix) [data-w-id="c2422388-ca79-8005-0cfb-19811b4e7420"] {
+    height:13vh;
+    display:block;
+  }
+}
+
+@media (max-width:991px) and (min-width:768px) {
+  html.w-mod-js:not(.w-mod-ix) [data-w-id="34bad77d-90ef-3789-70d6-0f1635b3c0fe"] {
+    width:100vw;
+    height:0vh;
+    display:none;
+  }
+  html.w-mod-js:not(.w-mod-ix) [data-w-id="34bad77d-90ef-3789-70d6-0f1635b3c104"] {
+    width:0vw;
+  }
+}
+
+@media (max-width:767px) and (min-width:480px) {
+  html.w-mod-js:not(.w-mod-ix) [data-w-id="34bad77d-90ef-3789-70d6-0f1635b3c0fe"] {
+    display:none;
+    width:100vw;
+    height:0vh;
+  }
+}
+
+@media (max-width:479px) {
+  html.w-mod-js:not(.w-mod-ix) [data-w-id="34bad77d-90ef-3789-70d6-0f1635b3c0fe"] {
+    display:none;
+    width:100vw;
+    height:0vh;
+  }
+}

@@ -1,0 +1,253 @@
+/* About Component Styles */
+
+.h2---section {
+  position: relative;
+  overflow: visible; /* allow expanding circle to be fully visible */
+}
+
+/* Image on left side of About section */
+.about-left-image {
+  position: absolute;
+  left: 20px;
+  left: calc(50% - 700px);
+  top: calc(50% + 50px);
+  transform: translateY(-50%);
+  width: 500px;
+  height: auto;
+  z-index: 1;
+  pointer-events: none;
+  max-width: 600px;
+  opacity: 0;
+  transition: transform 0.8s ease, opacity 0.8s ease;
+}
+
+.about-left-image.visible {
+  opacity: 1;
+  transform: translateY(-50%) translateX(0);
+  animation: slideInFromRight 0.8s ease forwards, float 3s ease-in-out infinite 0.8s;
+}
+
+@keyframes slideInFromRight {
+  0% {
+    opacity: 0;
+    transform: translateY(-50%) translateX(100%);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(-50%) translateX(0);
+  }
+}
+
+/* Image on right side of About section */
+.about-right-image {
+  position: absolute;
+  right: 20px;
+  right: calc(50% + -700px);
+  top: calc(50% + 450px);
+  transform: translateY(-50%) translateX(-100%);
+  width: 500px;
+  height: auto;
+  z-index: 1;
+  pointer-events: none;
+  max-width: 600px;
+  opacity: 0;
+  transition: transform 0.8s ease, opacity 0.8s ease;
+}
+
+.about-right-image.visible {
+  opacity: 1;
+  transform: translateY(-50%) translateX(0);
+  animation: slideInFromLeft 0.8s ease forwards, float 3s ease-in-out infinite 0.8s;
+}
+
+@keyframes slideInFromLeft {
+  0% {
+    opacity: 0;
+    transform: translateY(-50%) translateX(-100%);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(-50%) translateX(0);
+  }
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(calc(-50% + 0px)) translateX(0);
+  }
+  50% {
+    transform: translateY(calc(-50% - 20px)) translateX(0);
+  }
+}
+
+@media (max-width: 768px) {
+  .about-left-image {
+    width: 500px;
+    left: 10px;
+  
+  }
+  
+  .about-right-image {
+    width: 300px;
+    right: 10px;
+  }
+}
+
+.h2-linkblock {
+  position: relative;
+  z-index: 2;
+  transition: all 0.3s ease;
+  opacity: 0;
+  transform: translate3d(0, -5vw, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.h2-linkblock.visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);
+}
+
+/* Ensure text stays visible and push down */
+.h2---section.expanded .h2-linkblock {
+  position: relative;
+  z-index: 3;
+  transform: translateY(280px);
+  transition: transform 0.6s ease;
+}
+
+/* Push AB / UT when circle grows */
+.h2---section .h2---text {
+  transition: transform 0.6s ease;
+  margin: 0;
+  padding: 0;
+  transform: scale(1); /* slightly smaller than before */
+}
+
+/* Spacing between AB / O / UT */
+.h2---section .h2---text:first-of-type {
+  margin-right: 13px; /* more spacing from O */
+}
+
+.h2---section .h2---text:last-of-type {
+  margin-left: 13px; /* more spacing from O */
+}
+
+/* h2---o.about expands itself with black background */
+.h2---section .h2---o.about {
+  position: relative;
+  z-index: 10;
+  width: 60px;
+  height: 60px;
+  background-color: #f8cb74;
+  border-radius: 100%;
+  border: 5px solid #000000;
+  border-color: #000000;
+  transform: scale(1);
+  transition: transform 0.6s ease, width 0.6s ease, height 0.6s ease, background 0.6s ease, border-radius 0.6s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 -13px; /* Reduce spacing around O to bring text closer */
+}
+
+/* Make h2---o.about white when title---eye-whites is clicked */
+body.eye-whites-clicked .h2---section .h2---o.about {
+  background: #f8cb74;
+}
+
+body.eye-whites-clicked .h2---section.expanded .h2---o.about .paragraph {
+  color: rgb(0, 0, 0) !important; /* black text on white circle */
+}
+
+.h2---section.expanded .h2---o.about {
+  width: 700px;
+  height: 500px;
+  transform: scale(1); /* Keep scale at 1, use width/height for size */
+  z-index: 10;
+  position: relative;
+  border-radius: 10px;
+  border: 3px solid #000000;
+  background-color: #f8cb74;
+}
+
+.h2---section .h2---o.about .paragraph {
+  opacity: 0;
+  color: rgb(255, 255, 255);
+  transition: opacity 0.4s ease 0.3s, color 0.4s ease 0.3s;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 15;
+  display: none;
+  width: 70%;
+  max-width: 1000px;
+  text-align: left;
+  pointer-events: none;
+  visibility: hidden;
+  font-size: 12px;
+  line-height: 1.6;
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+.h2---section.expanded .h2---o.about {
+  z-index: 10;
+  overflow: visible;
+}
+
+.h2---section.expanded .h2---o.about .paragraph {
+  opacity: 1 !important;
+  color: #000000 !important; /* black text on yellow square */
+  z-index: 15 !important;
+  display: block !important;
+  visibility: visible !important;
+  position: absolute !important;
+  top: 50% !important;
+  left: 50% !important;
+  transform: translate(-50%, -50%) !important;
+  font-size: 18px;
+  font-weight: 500;
+}
+
+/* Scroll down indicator above About section */
+.about-scroll-down {
+  text-align: center;
+  margin-bottom: 50px;
+  opacity: 0;
+  transform: translateY(-20px);
+  transition: opacity 0.8s ease 0.3s, transform 0.8s ease 0.3s;
+}
+
+.about-scroll-down.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.scroll-arrow {
+  font-size: 3em;
+  color: #000000;
+  margin-bottom: 10px;
+  animation: bounceArrow 2s infinite;
+  display: inline-block;
+}
+
+.scroll-text {
+  font-size: 1em;
+  color: #000000;
+  font-family: Arial, sans-serif;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+@keyframes bounceArrow {
+  0%, 20%, 50%, 80%, 100% {
+    transform: translateY(0);
+  }
+  40% {
+    transform: translateY(-10px);
+  }
+  60% {
+    transform: translateY(-5px);
+  }
+}

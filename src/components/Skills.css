@@ -1,0 +1,220 @@
+/* Skills Component Styles */
+
+.skills-section {
+  padding: 80px 20px 20px 20px;
+  max-width: 1200px;
+  margin: 0 auto;
+  min-height: 400px;
+  margin-bottom: -200px;
+}
+
+.skills-heading {
+  color: #000;
+  font-size: 4.9em;
+  font-weight: 640;
+  text-align: center;
+  margin-bottom: 60px;
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 2s ease, transform 2s ease;
+}
+
+body.eye-whites-clicked .skills-heading {
+  color: #f8cb74;
+}
+
+.skills-heading.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.skills-container {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.8s ease 0.3s, transform 0.8s ease 0.3s;
+}
+
+.skills-container.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.skill-item {
+  width: 100%;
+  max-width: 500px;
+  padding: 16px 20px;
+  background-color: #f8cb74;
+  color: #000;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 500;
+  border: 2px solid #000;
+  transition: transform 0.2s ease, background-color 0.2s ease;
+  opacity: 0;
+  transform: translateY(20px) scale(0.8);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.skill-name {
+  font-weight: 600;
+  font-size: 1.1rem;
+}
+
+.skill-progress-bar {
+  width: 100%;
+  height: 8px;
+  background-color: rgba(0, 0, 0, 0.2);
+  border-radius: 4px;
+  overflow: hidden;
+  position: relative;
+}
+
+.skill-progress-fill {
+  height: 100%;
+  background-color: #000;
+  border-radius: 4px;
+  transition: width 0.8s ease, background-color 0.3s ease;
+}
+
+.skill-level {
+  font-size: 0.9rem;
+  text-align: right;
+  font-weight: 500;
+}
+
+.skill-progress-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 120px;
+  height: 120px;
+  margin: 0 auto;
+}
+
+.skill-progress-circle {
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+
+.skill-progress-background {
+  stroke: rgba(0, 0, 0, 0.2);
+}
+
+.skill-progress-wrapper .skill-level {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 1.2rem;
+  font-weight: 600;
+  text-align: center;
+}
+
+.skill-item.show {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  animation: skillAppear 0.5s ease forwards;
+}
+
+.skill-item:not(.show) {
+  animation: skillDisappear 0.5s ease forwards;
+}
+
+@keyframes skillAppear {
+  0% {
+    opacity: 0;
+    transform: translateY(20px) scale(0.8);
+  }
+  50% {
+    transform: translateY(-5px) scale(1.05);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes skillDisappear {
+  0% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  50% {
+    transform: translateY(-5px) scale(1.05);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(20px) scale(0.8);
+  }
+}
+
+.skill-item:hover {
+  transform: translateY(-4px);
+  background-color: #000;
+  color: #f8cb74;
+}
+
+.skill-item:hover .skill-progress-fill {
+  background-color: #f8cb74;
+}
+
+/* Life Skills - Circular Progress Bars */
+.life-skill-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
+.life-skill-item .skill-name {
+  text-align: center;
+}
+
+.life-skill-item:hover .skill-progress-fill {
+  stroke: #f8cb74;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .skills-heading {
+    font-size: 5em;
+    
+  }
+  
+  .skills-container {
+    gap: 15px;
+  }
+  
+  .skill-item {
+    padding: 10px 20px;
+    font-size: 0.9rem;
+  }
+  
+  .skill-progress-wrapper {
+    width: 100px;
+    height: 100px;
+  }
+  
+  .skill-progress-wrapper .skill-level {
+    font-size: 1rem;
+  }
+}

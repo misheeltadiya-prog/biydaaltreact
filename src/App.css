@@ -1,0 +1,71 @@
+/* App-specific styles */
+
+.div-block-4 {
+  opacity: 1;
+  transform: translate3d(0vw, 0, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);
+  position: relative;
+}
+
+/* Image on left side of About section */
+.top-right-image {
+  position: absolute;
+  left: 20px;
+  top: 0;
+  width: 150px;
+  height: auto;
+  z-index: 1000;
+  pointer-events: none;
+  max-width: 200px;
+}
+
+#about {
+  position: relative;
+}
+
+@media (max-width: 768px) {
+  .top-right-image {
+    width: 100px;
+    left: 10px;
+  }
+}
+
+/* Animation transitions */
+[data-w-id] {
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+/* Fade in animations */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 60px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes fadeInDown {
+  from {
+    opacity: 0;
+    transform: translate3d(0, -60px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+/* Apply animations after mount */
+.w-mod-ix [data-w-id="65e090af-37c5-9d57-b5b1-0e4ae47231c8"],
+.w-mod-ix [data-w-id="3775b479-4d3a-33c0-a785-1dfec784d1eb"],
+.w-mod-ix [data-w-id="9d0e6f68-8dd0-bc3a-1d73-c506de01cf34"],
+.w-mod-ix [data-w-id="58c83b76-bf8a-8c92-6575-dd75aff14a96"],
+.w-mod-ix [data-w-id="a6688922-efb9-9951-670b-1a5c498fd380"] {
+  animation: fadeInUp 0.8s ease forwards;
+}
+
+.w-mod-ix [data-w-id="a7e5bf40-571f-56d5-a02c-9b32a0e25cb7"] {
+  animation: fadeInDown 0.8s ease forwards;
+}

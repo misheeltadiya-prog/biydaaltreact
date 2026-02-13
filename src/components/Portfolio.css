@@ -1,0 +1,240 @@
+/* Portfolio Component Styles */
+
+.work-grid.w-dyn-list {
+  padding-left: 30px;
+  padding-right: 30px;
+}
+
+.h2-linkblock {
+  opacity: 0;
+  transform: translate3d(0, -5vw, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.h2-linkblock.visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);
+}
+
+/* Pr / O / ject text sizing & spacing */
+#portfolio .h2---text {
+  margin: 0;
+  padding: 0;
+  font-size: 5em; /* 1.5x bigger than previous 3em */
+  transition: transform 0.6s ease, margin 0.6s ease;
+}
+
+#portfolio .h2---text:first-of-type {
+  margin-right: 16px; /* match AB spacing from O */
+}
+
+#portfolio .h2---text:last-of-type {
+  margin-left: 13px; /* match UT spacing from O */
+}
+
+/* Push Pr and ject apart when Portfolio is clicked - keep same spacing */
+#portfolio.portfolio-expanded .h2---text:first-of-type {
+  transform: translateX(-100px); /* Push Pr to the left */
+  margin-right: -13px !important; /* Keep same spacing as initial */
+}
+
+#portfolio.portfolio-expanded .h2---text:last-of-type {
+  transform: translateX(100px); /* Push ject to the right */
+  margin-left: -35px !important; /* Keep same spacing as initial */
+}
+
+#portfolio .h2---o.work {
+  margin: 0 -13px; /* Reduce spacing around O to bring text closer */
+  width: 55px; /* 200px / 5 = 40px */
+  height: 55px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  transition: all 0.6s ease;
+}
+
+/* Transform O into toggle switch when Portfolio is clicked - keep same spacing */
+#portfolio.portfolio-expanded .h2---o.work {
+  width: 200px; /* 400px / 5 = 80px */
+  height: 60px;
+  background: #ffffff;
+  border-radius: 50px;
+  margin: 0 -13px !important; /* Keep same spacing as initial */
+  overflow: visible;
+}
+
+#portfolio .h2---o.work .title---eye-pupils.work {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.3s ease;
+}
+
+#portfolio.portfolio-expanded .h2---o.work .title---eye-pupils.work {
+  position: absolute;
+  width: 60px; /* 160px / 5 = 32px */
+  height: 60px;
+  background: #000000;
+  border-radius: 50%;
+  left: 4px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: transparent !important;
+  font-size: 0 !important;
+  line-height: 0;
+  animation: toggleSlide 0.6s ease 0.3s forwards;
+}
+
+@keyframes toggleSlide {
+  from {
+    left: 4px;
+  }
+  to {
+    left: 44px; /* Slide to the right side (80px width - 32px circle - 4px margin = 44px) */
+  }
+}
+
+/* Push Portfolio section down when About is expanded */
+body.about-expanded #portfolio,
+body.about-expanded #section-work {
+  transform: translateY(10px) !important; /* Push down more to accommodate expanded circle */
+  transition: transform 0.6s ease;
+}
+
+/* Hide collection-list-3 initially */
+.collection-list-3.w-dyn-items {
+  display: none;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(50px);
+  transition: opacity 0.8s ease, visibility 0.8s ease, transform 0.8s ease;
+}
+
+/* Show collection-list-3 when Portfolio is clicked with animation */
+body.portfolio-clicked .collection-list-3.w-dyn-items,
+.collection-list-3.w-dyn-items.visible {
+  display: flex !important;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  opacity: 1 !important;
+  visibility: visible !important;
+  /* Y animation handled by JS translateX now */
+  overflow-x: visible;
+  gap: 20px;
+  transition: transform 0.3s ease;
+}
+
+/* Animation for collection items */
+.collection-list-3.w-dyn-items.visible .collection-item-6 {
+  opacity: 0;
+  transform: translateY(30px) scale(0.9);
+  animation: fadeInUp 0.6s ease forwards;
+}
+
+/* Adjust portfolio item width (smaller) */
+.collection-list-3.w-dyn-items .collection-item-6 {
+  flex: 0 0 15%;
+  transition: flex 0.3s ease;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  background-color: #f0f0f0;
+}
+
+.portfolio-item-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1;
+  transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+.collection-item-6:hover .portfolio-item-image {
+  transform: scale(1.05);
+}
+
+.collection-item-6 .link-block-2 {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.3);
+  transition: background 0.3s ease;
+}
+
+.collection-item-6:hover .link-block-2 {
+  background: rgba(0, 0, 0, 0.5);
+}
+
+/* Expand portfolio item on click */
+.collection-list-3.w-dyn-items .collection-item-6.clicked {
+  flex: 0 0 100%;
+}
+
+.collection-list-3.w-dyn-items.visible .collection-item-6:nth-child(1) {
+  animation-delay: 0.1s;
+}
+
+.collection-list-3.w-dyn-items.visible .collection-item-6:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.collection-list-3.w-dyn-items.visible .collection-item-6:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+.collection-list-3.w-dyn-items.visible .collection-item-6:nth-child(4) {
+  animation-delay: 0.4s;
+}
+
+.collection-list-3.w-dyn-items.visible .collection-item-6:nth-child(5) {
+  animation-delay: 0.5s;
+}
+
+.collection-list-3.w-dyn-items.visible .collection-item-6:nth-child(6) {
+  animation-delay: 0.6s;
+}
+
+.collection-list-3.w-dyn-items.visible .collection-item-6:nth-child(7) {
+  animation-delay: 0.7s;
+}
+
+.collection-list-3.w-dyn-items.visible .collection-item-6:nth-child(8) {
+  animation-delay: 0.8s;
+}
+
+/* Keyframe animations */
+@keyframes slideInUp {
+  from {
+    opacity: 0;
+    transform: translateY(50px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px) scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}

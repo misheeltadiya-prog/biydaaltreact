@@ -1,0 +1,155 @@
+/* Hero Component Styles */
+
+/* Title Container - Colin */
+.title-container---colin {
+  opacity: 0;
+  transform: translate3d(0, 60px, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.title-container---colin.visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);
+}
+
+/* Slide up animation when marquee becomes visible */
+.title-container---colin.marquee-visible,
+.title-container---moy.marquee-visible {
+  animation: slideUpFromBottom 0.8s ease forwards;
+}
+
+@keyframes slideUpFromBottom {
+  from {
+    opacity: 0;
+    transform: translateY(100px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Title Container - Moy */
+.title-container---moy {
+  opacity: 0;
+  transform: translate3d(0, -60px, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);
+  transition: opacity 0.8s ease 0.3s, transform 0.8s ease 0.3s;
+}
+
+.title-container---moy.visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);
+}
+
+/* Marquee Container */
+.marquee {
+  overflow: hidden;
+  width: 100%;
+}
+
+/* Marquee Box */
+.marquee---box {
+  width: 0px;
+  overflow: hidden;
+  transition: width 1s ease;
+}
+
+.marquee---box.visible {
+  width: 100%;
+}
+
+/* Marquee Text */
+.marquee---text {
+  transform: translate3d(100vw, 0, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);
+  white-space: nowrap;
+  transition: transform 1.2s ease;
+}
+
+.marquee---text.visible {
+  animation: marquee-scroll 30s linear infinite;
+  transition: none;
+}
+
+@keyframes marquee-scroll {
+  0% {
+    transform: translate3d(100vw, 0, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);
+  }
+  100% {
+    transform: translate3d(-100%, 0, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);
+  }
+}
+
+/* Title Eye Whites - start closed, then open, then blink */
+.title---eye-whites {
+  height: 0px;
+  transform-origin: center center;
+  transform: scaleY(0); /* Start completely closed and hidden */
+  opacity: 0;
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.title---eye-whites.eye-visible {
+  opacity: 1;
+  transform: scaleY(0); /* Start completely closed */
+  animation: eye-open-then-blink 5s ease-in-out infinite;
+}
+
+/* Eye pupils move left/right like looking around */
+.title---eye-pupils {
+  transform-origin: center center;
+  animation: eye-look 5s ease-in-out infinite;
+}
+
+@keyframes eye-open-then-blink {
+  0% {
+    transform: scaleY(0); /* Start completely closed */
+  }
+  20% {
+    transform: scaleY(1); /* Open after 1s (20% of 5s) */
+  }
+  85%,
+  100% {
+    transform: scaleY(1); /* Stay open */
+  }
+  88%,
+  92% {
+    transform: scaleY(0); /* Blink - completely closed */
+  }
+}
+
+@keyframes eye-look {
+  0%,
+  30% {
+    transform: translateX(0);
+  }
+  40%,
+  50% {
+    transform: translateX(-10px);
+  }
+  60%,
+  70% {
+    transform: translateX(10px);
+  }
+  80%,
+  100% {
+    transform: translateX(0);
+  }
+}
+
+/* Text letters animation */
+.title---normal-letters {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.title---normal-letters.text-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Image */
+.image-8 {
+  transform: translate3d(0, -10px, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);
+  display: none;
+}

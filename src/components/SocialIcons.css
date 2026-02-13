@@ -1,0 +1,45 @@
+/* Social Icons Component Styles */
+
+.section---social-icons {
+  opacity: 0;
+  transform: translate3d(0, -5vw, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  margin-top: 40px;
+}
+
+.section---social-icons.visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);
+}
+
+.social-icon-link {
+  text-decoration: none;
+}
+
+.social-icon {
+  width: 32px;
+  height: 32px;
+}
+
+.social-icon--text {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background-color: #000;
+  color: #f8cb74;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1;
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.social-icon-link:hover .social-icon--text {
+  transform: scale(1.1);
+  background-color: #333;
+}
